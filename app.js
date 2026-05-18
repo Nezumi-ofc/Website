@@ -8,12 +8,12 @@ const PORT = process.env.PORT || 5000;
 // =======================================
 // CONFIGURATION
 // =======================================
-const GITHUB_OWNER = "username_github";
-const GITHUB_REPO = "namarepo";
-const FILE_PATH = "namafile.json";
-const GITHUB_TOKEN = "apitoken_github_lu"; // Pastikan token ini masih valid
-const CONTACT_OWNER = "https://t.me/Xskycode";
-const API_TITLE = "Skyzopedia Access";
+const GITHUB_OWNER = "Nezumi-ofc";
+const GITHUB_REPO = "authorized-wa-numbers";
+const FILE_PATH = "numbers.json";
+const GITHUB_TOKEN = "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"; // Pastikan token ini masih valid
+const CONTACT_OWNER = "https://t.me/amaneofc";
+const API_TITLE = "Amane Access";
 
 // Passwords
 const ADMIN_PASSWORD = "2";

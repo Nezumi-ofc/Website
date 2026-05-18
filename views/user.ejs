@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-light-bg: #d1fae5; 
+      --text-dark: #111827;
+      --text-gray: #6b7280;
+      --bg-body: #f3f4f6;
+      --bg-card: #ffffff;
+      --shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: var(--bg-card);
+      border-radius: 30px;
+      width: 100%;
+      max-width: 450px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease-out forwards;
+      text-align: center;
+      position: relative;
+    }
+
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    
+    /* Header with Back Button */
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-btn {
+      color: rgba(0,0,0,0.8);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { color: var(--primary); }
+
+    .header { margin-bottom: 2rem; display: flex; flex-direction: column; align-items: center; }
+    .logo-icon {
+      width: 70px; height: 70px; background-color: var(--primary-light-bg);
+      color: var(--primary); border-radius: 20px; display: flex;
+      align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1rem;
+    }
+    .logo-text { font-size: 1.4rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.2rem; }
+    .page-description { font-size: 0.8rem; color: var(--text-gray); font-weight: 500; }
+
+    .alert {
+      padding: 1rem; border-radius: 16px; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.40rem;
+      background-color: #ecfdf5; color: #065f46; border: 1px solid #d1fae5;
+      font-size: 0.9rem; text-align: left;
+    }
+
+    .form-group { margin-bottom: 1.5rem; text-align: left; }
+    .form-label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-left: 0.5rem; }
+    .input-wrapper { position: relative; }
+    .form-control {
+      width: 100%; padding: 1rem 1rem 1rem 3rem; border: 1px solid #e5e7eb;
+      border-radius: 50px; font-size: 0.95rem; transition: all 0.3s ease;
+      background-color: #fff; color: var(--text-dark);
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    .input-icon { position: absolute; top: 50%; left: 1.2rem; transform: translateY(-50%); color: #9ca3af; font-size: 1.1rem; }
+    .form-control:focus ~ .input-icon { color: var(--primary); }
+
+    /* Button Group Layout */
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      flex: 1; /* Agar lebar tombol sama rata */
+      padding: 0.9rem; 
+      border: none; 
+      border-radius: 50px;
+      font-size: 0.95rem; 
+      font-weight: 600; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 0.5rem; 
+    }
+
+    .btn-primary { 
+      background-color: var(--primary); 
+      color: white; 
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.25); 
+    }
+    .btn-primary:hover { 
+      background-color: var(--primary-hover); 
+      transform: translateY(-2px); 
+    }
+
+    .btn-secondary { 
+      background-color: white; 
+      color: var(--primary); 
+      border: 2px solid var(--primary-light-bg); 
+    }
+    .btn-secondary:hover { 
+      background-color: #f0fdf4; 
+      border-color: var(--primary); 
+    }
+
+    .footer { position: fixed; bottom: 20px; right: 20px; z-index: 9999; margin: 0; }
+    .footer a {
+      display: flex; align-items: center; justify-content: center; width: 60px; height: 60px;
+      background-color: var(--primary); color: white; border-radius: 50%;
+      text-decoration: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+      transition: all 0.3s ease; font-size: 1.5rem; animation: floatBtn 3s ease-in-out infinite;
+    }
+    .footer a:hover { background-color: var(--primary-hover); transform: scale(1.1); animation: none; }
+    @keyframes floatBtn { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    
+    #resultArea {
+      margin-top: 1.5rem; padding: 1rem; border-radius: 16px;
+      background: #f9fafb; border: 1px dashed #d1d5db;
+      display: none; font-size: 0.9rem; color: var(--text-dark); text-align: left;
+    }
+  </style>
+</head>
+<body>
+    
+
+  <div class="container">
+    <div class="header-nav">
+      <a href="/logout" class="back-btn"><i class="fas fa-arrow-left"></i> Logout Dashboard</a>
+    </div>
+
+    <header class="header">
+      <div class="logo-icon"><i class="fas fa-database"></i></div>
+      <h1 class="logo-text" id="title">Skyzopedia Access</h1>
+      <p class="page-description">WhatsApp Number Database</p>
+    </header>
+    
+    <% if (message) { %>
+      <div class="alert"><i class="fas fa-check-circle"></i><span><%= message %></span></div>
+    <% } %>
+
+    <!-- SINGLE INPUT FORM -->
+    <form action="/add" method="POST" id="mainForm">
+      <div class="form-group">
+        <div class="input-wrapper">
+          <!-- ID ditambahkan agar bisa diakses oleh JS Check Status juga -->
+          <input type="text" id="phoneNumberInput" name="number" class="form-control" placeholder="Enter phone number (e.g., 628...)" required />
+          <i class="fas fa-phone-alt input-icon"></i>
+        </div>
+      </div>
+
+      <!-- DUAL ACTION BUTTONS -->
+      <div class="action-buttons">
+        <!-- Tombol Submit Form (Add) -->
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus-circle"></i> Add
+        </button>
+        
+        <!-- Tombol Check Status (JS) -->
+        <button type="button" onclick="checkNumberReal()" class="btn btn-secondary">
+          <i class="fas fa-search"></i> Check
+        </button>
+      </div>
+    </form>
+
+    <!-- Result Area -->
+    <div id="resultArea"></div>
+
+  </div>
+      <footer class="footer">
+      <a id="contact" href="#" target="_blank" title="Contact Support"><i class="fab fa-whatsapp"></i></a>
+    </footer>
+
+  <script>
+    // Load Settings
+    const setContent = (id, prop, val) => {
+      const el = document.getElementById(id);
+      if (el) el[prop] = val;
+    };
+    
+    (async () => {
+      try {
+        const settings = await fetch("/set").then(res => res.json());
+        setContent("title", "textContent", settings.api_title || "Skyzopedia Access");
+        setContent("contact", "href", settings.contact_whatsapp || "https://wa.me/6283181145670");
+      } catch (error) { console.error("Settings error:", error); }
+    })();
+
+    // FUNGSI CEK NOMOR REAL
+    async function checkNumberReal() {
+      // Menggunakan ID input yang sama dengan form add
+      const inputEl = document.getElementById('phoneNumberInput');
+      const resultArea = document.getElementById('resultArea');
+      let numberToCheck = inputEl.value.trim().replace(/[^0-9]/g, "");
+
+      if (!numberToCheck) {
+        alert("Please enter a number first.");
+        return;
+      }
+
+      // UI Loading State
+      resultArea.style.display = 'block';
+      resultArea.innerHTML = '<div style="display:flex; align-items:center; gap:10px;"><i class="fas fa-spinner fa-spin"></i> Fetching data...</div>';
+      resultArea.style.color = '#6b7280';
+      resultArea.style.border = '1px dashed #d1d5db';
+      resultArea.style.background = '#f9fafb';
+
+      try {
+        const response = await fetch('/whatsapp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!response.ok) {
+            const errText = await response.text();
+            throw new Error(`Server Error: ${response.status}`);
+        }
+        
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid data format.");
+        }
+        
+        // Cari Nomor
+        const foundItem = data.find(item => String(item.number) === String(numberToCheck));
+
+        if (foundItem) {
+          const isActive = foundItem.status === 'active';
+          const statusText = isActive ? "Active" : (foundItem.status === 'blacklist' ? "Blacklisted" : "Inactive");
+          
+          let color, bg, borderColor, icon;
+          
+          if (isActive) {
+            color = "#065f46"; bg = "#ecfdf5"; borderColor = "#d1fae5";
+            icon = '<i class="fas fa-check-circle" style="margin-right:5px;"></i>';
+          } else {
+            color = "#991b1b"; bg = "#fef2f2"; borderColor = "#fee2e2";
+            icon = '<i class="fas fa-times-circle" style="margin-right:5px;"></i>';
+          }
+
+          resultArea.innerHTML = `
+            <div style="font-weight:600; margin-bottom:4px;">${icon} Status: ${statusText}</div>
+            <div style="font-size:0.85rem; color:#6b7280;">Number: ${foundItem.number}</div>
+          `;
+          resultArea.style.color = color;
+          resultArea.style.background = bg;
+          resultArea.style.border = `1px solid ${borderColor}`;
+        } else {
+          resultArea.innerHTML = '<i class="fas fa-exclamation-triangle" style="margin-right:5px;"></i> Number not found in database.';
+          resultArea.style.color = "#6b7280";
+          resultArea.style.background = "#f3f4f6";
+          resultArea.style.border = "1px dashed #d1d5db";
+        }
+
+      } catch (error) {
+        console.error("Fetch Error:", error);
+        resultArea.innerHTML = `<i class="fas fa-server" style="margin-right:5px;"></i> Error connecting to server.`;
+        resultArea.style.color = "#dc2626";
+        resultArea.style.background = "#fef2f2";
+        resultArea.style.border = "1px solid #fecaca";
+      }
+    }
+
+    // Auto-dismiss alert
+    window.addEventListener("DOMContentLoaded", () => {
+      const alertEl = document.querySelector(".alert");
+      if (alertEl) {
+        setTimeout(() => {
+          alertEl.style.transition = "opacity 0.5s ease-out, transform 0.5s ease-out";
+          alertEl.style.opacity = "0";
+          alertEl.style.transform = "translateY(-10px)";
+          setTimeout(() => alertEl.remove(), 500);
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>

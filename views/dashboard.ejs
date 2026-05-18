@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-light-bg: #d1fae5; 
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text-dark: #1e293b;
+      --text-gray: #64748b;
+      --bg-body: #f3f4f6;
+      --bg-card: #ffffff;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      background-color: var(--bg-card);
+      border-radius: 1rem;
+      width: 100%;
+      max-width: 900px;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease-out forwards;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* Header with Back Button */
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-btn {
+      color: rgba(0,0,0,0.7);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { color: var(--primary); }
+
+    .page-title { font-size: 1.25rem; font-weight: 600; color: var(--text-dark); }
+
+    /* Form Add Number */
+    .form-group { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; }
+    @media (max-width: 600px) { .form-group { flex-direction: column; } }
+
+    .form-control {
+      flex: 1; padding: 0.75rem 1rem; border: 1px solid #e2e8f0;
+      border-radius: 50px; font-size: 0.9rem; transition: all 0.3s ease;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+
+    .btn {
+      padding: 0.75rem 1.25rem; border: none; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-primary { background-color: var(--primary); color: white; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    /* Alert */
+    .alert {
+      padding: 0.8rem; border-radius: 0.5rem; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.50rem;
+      background-color: #ecfdf5; color: #065f46; border: 1px solid #d1fae5; font-size: 0.9rem;
+    }
+
+    /* Search Box */
+    .search-box { position: relative; margin-bottom: 1.5rem; }
+    .search-icon { position: absolute; top: 50%; left: 1rem; transform: translateY(-50%); color: var(--text-gray); }
+    .search-input {
+      width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border: 1px solid #e2e8f0; border-radius: 50px; font-size: 0.9rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+
+    /* Table */
+    .table-responsive { overflow-x: auto; border-radius: 0.5rem; border: 1px solid #e2e8f0; }
+    .table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+    .table th { background-color: #f8fafc; color: var(--text-gray); font-weight: 500; padding: 0.8rem 1rem; border-bottom: 1px solid #e2e8f0; }
+    .table td { padding: 0.8rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .table tr:last-child td { border-bottom: none; }
+    .table tr:hover td { background-color: #f8fafc; }
+
+    /* Status Badges */
+    .status { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 500; }
+    .status-active { background-color: #d1fae5; color: #065f46; }
+    .status-blacklist { background-color: #fee2e2; color: #991b1b; }
+
+    /* Dropdown Menu (Three Dots) */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-btn {
+      background: transparent; border: none; cursor: pointer;
+      color: var(--text-gray); font-size: 0.9rem; padding: 6px; transition: color 0.2s;
+    }
+    .dropdown-btn:hover { color: var(--primary); }
+
+    .dropdown-menu {
+      display: none; position: absolute; right: 0; top: 100%;
+      background-color: white; min-width: 140px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border-radius: 8px; z-index: 100; padding: 5px 0; border: 1px solid #e2e8f0;
+    }
+    .dropdown-menu.show { display: block; }
+
+    .dropdown-item {
+      display: flex; align-items: center; padding: 8px 15px;
+      text-decoration: none; color: var(--text-dark); font-size: 0.85rem;
+      transition: background 0.2s; cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+    }
+    .dropdown-item:hover { background-color: #f3f4f6; }
+    .dropdown-item i { width: 20px; margin-right: 8px; }
+    
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-success { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-nav">
+      <a href="/logout" class="back-btn"><i class="fas fa-arrow-left"></i> Logout Dashboard</a>
+    </header>
+
+    <!-- Add Number Form -->
+    <form action="/admin-add" method="POST">
+      <div class="form-group">
+        <input type="text" name="number" class="form-control" placeholder="Enter phone number..." required />
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Add
+        </button>
+      </div>
+    </form>
+    
+    <% if (message) { %>
+      <div class="alert">
+        <i class="fas fa-check-circle"></i> <%= message %>
+      </div>
+    <% } %>
+    
+    <!-- Search -->
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search numbers..." onkeyup="filterTable()" />
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table" id="numberTable">
+        <thead>
+          <tr>
+            <th>Phone Number</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% data.forEach((item, index) => { %>
+            <tr>
+              <td>
+                <span><%= item.number %></span>
+                
+                <!-- Dropdown Three Dots -->
+                <div class="dropdown">
+                  <button class="dropdown-btn" onclick="toggleDropdown('<%= index %>')">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                  <div id="dropdown-<%= index %>" class="dropdown-menu">
+                    
+                    <% if (item.status === 'active') { %>
+                      <form action="/blacklist" method="POST">
+                        <input type="hidden" name="number" value="<%= item.number %>">
+                        <button type="submit" class="dropdown-item text-warning">
+                          <i class="fas fa-ban"></i> Blacklist
+                        </button>
+                      </form>
+                    <% } else { %>
+                      <form action="/whitelist" method="POST">
+                        <input type="hidden" name="number" value="<%= item.number %>">
+                        <button type="submit" class="dropdown-item text-success">
+                          <i class="fas fa-check"></i> Unblock
+                        </button>
+                      </form>
+                    <% } %>
+
+                    <form action="/delete" method="POST">
+                      <input type="hidden" name="number" value="<%= item.number %>">
+                      <button type="submit" class="dropdown-item text-danger" onclick="return confirm('Delete this number?')">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </form>
+
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status status-<%= item.status %>"><%= item.status %></span>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown(index) {
+      const allMenus = document.querySelectorAll('.dropdown-menu');
+      allMenus.forEach(menu => {
+        if (menu.id !== `dropdown-${index}`) menu.classList.remove('show');
+      });
+      document.getElementById(`dropdown-${index}`).classList.toggle('show');
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropdown-btn') && !event.target.matches('.dropdown-btn i')) {
+        const dropdowns = document.getElementsByClassName("dropdown-menu");
+        for (let i = 0; i < dropdowns.length; i++) {
+          if (dropdowns[i].classList.contains('show')) dropdowns[i].classList.remove('show');
+        }
+      }
+    }
+
+    function filterTable() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const table = document.getElementById("numberTable");
+      const rows = table.getElementsByTagName("tr");
+      for (let i = 1; i < rows.length; i++) {
+        const td = rows[i].getElementsByTagName("td")[0];
+        if (td) {
+          const txtValue = td.textContent || td.innerText;
+          rows[i].style.display = txtValue.toLowerCase().includes(filter) ? "" : "none";
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const alertEl = document.querySelector(".alert");
+      if (alertEl) {
+        setTimeout(() => {
+          alertEl.style.transition = "opacity 0.5s ease-out";
+          alertEl.style.opacity = "0";
+          setTimeout(() => alertEl.remove(), 500);
+        }, 7000);
+      }
+    });
+  </script>
+</body>
+</html>
